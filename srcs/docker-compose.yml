@@ -1,3 +1,5 @@
+name: inception
+
 services:
   nginx:
     build: requirements/nginx
@@ -27,7 +29,8 @@ services:
     networks:
       - inception
     depends_on:
-      - mariadb
+      mariadb:
+        condition: service_healthy
     restart: always
 
   mariadb:
@@ -42,6 +45,11 @@ services:
       - mariadb:/var/lib/mysql
     networks:
       - inception
+    healthcheck:
+      test: ["CMD-SHELL", "mariadb -h127.0.0.1 -u\"$$MYSQL_USER\" -p\"$$(cat /run/secrets/db_password)\" -e 'SELECT 1' >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
     restart: always
 
 volumes:

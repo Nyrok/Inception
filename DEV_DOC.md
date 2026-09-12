@@ -87,8 +87,8 @@ docker compose -f srcs/docker-compose.yml restart nginx
 docker compose -f srcs/docker-compose.yml build --no-cache wordpress
 
 docker volume ls
-docker volume inspect srcs_wordpress    # shows the host "device" path
-docker network inspect srcs_inception
+docker volume inspect inception_wordpress    # shows the host "device" path
+docker network inspect inception_inception
 ```
 
 ## Where data lives and how it persists

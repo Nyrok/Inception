@@ -33,6 +33,7 @@ clean:
 
 # clean + wipe host data.
 fclean: clean
+	@test -n "$(DATA_PATH)" && test "$(DATA_PATH)" != "/"
 	sudo rm -rf $(DATA_PATH)/mariadb $(DATA_PATH)/wordpress
 
 re: fclean all
@@ -42,9 +43,11 @@ $(ENV):
 
 # Generate random secrets locally (never committed).
 secrets/db_password.txt secrets/db_root_password.txt:
+	@mkdir -p $(@D)
 	openssl rand -base64 24 | tr -d '/+=' > $@
 
 secrets/credentials.txt:
+	@mkdir -p $(@D)
 	printf 'WP_ADMIN_PASSWORD=%s\nWP_USER_PASSWORD=%s\n' \
 		"$$(openssl rand -base64 24 | tr -d '/+=')" \
 		"$$(openssl rand -base64 24 | tr -d '/+=')" > $@
