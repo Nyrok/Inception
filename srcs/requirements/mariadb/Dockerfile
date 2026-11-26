@@ -1,5 +1,5 @@
-# Debian 12 "bookworm": penultimate stable release (current stable is 13 "trixie").
 FROM debian:bookworm
+# Debian 12 "bookworm": penultimate stable release (current stable is 13 "trixie").
 
 RUN apt-get update && apt-get install -y --no-install-recommends mariadb-server \
     && rm -rf /var/lib/apt/lists/*

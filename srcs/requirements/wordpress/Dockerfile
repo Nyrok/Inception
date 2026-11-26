@@ -1,5 +1,5 @@
-# Debian 12 "bookworm": penultimate stable release (current stable is 13 "trixie").
 FROM debian:bookworm
+# Debian 12 "bookworm": penultimate stable release (current stable is 13 "trixie").
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         php8.2-fpm php8.2-mysql php8.2-curl php8.2-gd php8.2-mbstring php8.2-xml php8.2-zip \
